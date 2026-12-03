@@ -1,4 +1,4 @@
-# Java Backend Study Tracker
+#  Study Tracker
 
 A responsive study-time tracker built with HTML, CSS, JavaScript, Chart.js and browser LocalStorage.
 
