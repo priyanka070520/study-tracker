@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Backend Study Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">YOUR LEARNING WORKSPACE</div>
+        <h1>Study <span>Tracker</span></h1>
+        <p class="sub">Build consistency, one focused session at a time.</p>
+      </div>
+      <div class="date-pill" id="todayLabel"></div>
+    </header>
+
+    <section class="stats">
+      <article class="stat-card"><div class="stat-label">TOTAL STUDY TIME</div><div class="stat-value" id="totalTime">0h 0m</div><div class="stat-foot">All recorded sessions</div></article>
+      <article class="stat-card"><div class="stat-label">THIS WEEK</div><div class="stat-value" id="weekTime">0h 0m</div><div class="stat-foot">Monday to Sunday</div></article>
+      <article class="stat-card"><div class="stat-label">SESSIONS</div><div class="stat-value" id="sessionCount">0</div><div class="stat-foot">Study sessions logged</div></article>
+      <article class="stat-card"><div class="stat-label">SUBJECTS</div><div class="stat-value" id="subjectCount">0</div><div class="stat-foot">Subjects practised</div></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel add-panel">
+        <div class="panel-heading"><div><div class="eyebrow">LOG YOUR PROGRESS</div><h2>Add a session</h2></div><span class="plus-icon">＋</span></div>
+        <form id="sessionForm">
+          <label for="subject">Subject</label>
+          <select id="subject" required>
+            <option>Core Java</option><option>Spring Boot</option><option>Hibernate / JPA</option>
+            <option>SQL</option><option>DSA</option><option>Microservices</option>
+            <option>Spring Batch</option><option>System Design</option><option>Docker / AWS</option>
+            <option>Interview Preparation</option><option>Other</option>
+          </select>
+          <div class="two-col">
+            <div><label for="hours">Hours</label><input id="hours" type="number" min="0" max="24" value="1" required></div>
+            <div><label for="minutes">Minutes</label><input id="minutes" type="number" min="0" max="59" value="0" required></div>
+          </div>
+          <label for="studyDate">Study date</label><input id="studyDate" type="date" required>
+          <label for="note">What did you study? <span class="optional">(optional)</span></label>
+          <input id="note" type="text" maxlength="100" placeholder="e.g. HashMap internal working">
+          <button class="primary-btn" type="submit">＋ Add study session</button>
+          <p class="form-message" id="formMessage" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><div class="eyebrow">WHERE YOUR TIME GOES</div><h2>Study distribution</h2></div><select id="chartRange" class="small-select"><option value="all">All time</option><option value="week">This week</option><option value="month">This month</option></select></div>
+        <div class="chart-wrap"><canvas id="studyChart" aria-label="Study time distribution pie chart"></canvas><div id="emptyChart" class="empty-chart"><div class="empty-icon">◔</div><strong>Your chart starts here</strong><span>Add a study session to see your time distribution.</span></div></div>
+        <div id="chartLegend" class="legend"></div>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading history-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Study sessions</h2></div><div class="history-actions"><select id="historyFilter" class="small-select"><option value="all">All subjects</option></select><button id="clearAll" class="text-btn" type="button">Clear all</button></div></div>
+      <div id="sessionList" class="session-list"><div class="empty-list">No sessions yet. Add your first session above.</div></div>
+    </section>
+    <footer><span>Made for your Java Backend journey</span><span>Your records stay in this browser · <button id="exportBtn" class="footer-btn">Export CSV</button></span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
